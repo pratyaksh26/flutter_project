@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'data/mock_portal_data.dart';
+import 'models/customer.dart';
+import 'screens/customer_detail_screen.dart';
 import 'screens/customer_list_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
@@ -27,6 +30,18 @@ class RmFieldPortalApp extends StatelessWidget {
               ),
             ),
         CustomerListScreen.routeName: (_) => const CustomerListScreen(),
+      },
+      onGenerateRoute: (settings) {
+        if (settings.name == CustomerDetailScreen.routeName) {
+          final customer = settings.arguments is Customer
+              ? settings.arguments! as Customer
+              : MockPortalData.customers.first;
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => CustomerDetailScreen(customer: customer),
+          );
+        }
+        return null;
       },
     );
   }
