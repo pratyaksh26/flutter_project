@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'screens/customer_list_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
 
@@ -20,7 +21,12 @@ class RmFieldPortalApp extends StatelessWidget {
       initialRoute: LoginScreen.routeName,
       routes: {
         LoginScreen.routeName: (_) => const LoginScreen(),
-        DashboardScreen.routeName: (_) => const DashboardScreen(),
+        DashboardScreen.routeName: (_) => DashboardScreen(
+              customersDirectoryBuilder: (_) => const CustomerListScreen(
+                showBackButton: false,
+              ),
+            ),
+        CustomerListScreen.routeName: (_) => const CustomerListScreen(),
       },
     );
   }
