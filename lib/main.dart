@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
 
 void main() {
@@ -16,7 +17,11 @@ class RmFieldPortalApp extends StatelessWidget {
       title: 'RM Field Portal',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const LoginScreen(),
+      initialRoute: LoginScreen.routeName,
+      routes: {
+        LoginScreen.routeName: (_) => const LoginScreen(),
+        DashboardScreen.routeName: (_) => const DashboardScreen(),
+      },
     );
   }
 }
